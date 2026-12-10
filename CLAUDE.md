@@ -7,6 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **ALWAYS refer to the relevant docs file(s) in the `/docs` directory BEFORE generating any code.** This applies to all code Claude Code writes or changes in this project, with no exceptions. Check which files exist in `docs/`, read every one relevant to the task, and follow its standards.
 
 - `docs/ui.md` — UI coding standards (components, date formatting)
+- `docs/auth.md` — authentication standards (Clerk only, route and data protection)
+- `docs/data-mutations.md` — data mutation rules (`src/data/` helpers, colocated `actions.ts` server actions, zod validation)
 - `docs/data-fetching.md` — data fetching and database access rules (server components only, `src/data/` helpers, per-user access)
 
 ## Commands
