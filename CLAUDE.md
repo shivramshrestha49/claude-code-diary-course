@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `docs/auth.md` — authentication standards (Clerk only, route and data protection)
 - `docs/data-mutations.md` — data mutation rules (`src/data/` helpers, colocated `actions.ts` server actions, zod validation)
 - `docs/data-fetching.md` — data fetching and database access rules (server components only, `src/data/` helpers, per-user access)
+- `docs/server-components.md` — server component standards (`params` / `searchParams` are Promises and MUST be awaited)
 
 ## Commands
 

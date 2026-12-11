@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { workouts } from "@/db/schema";
 
@@ -41,6 +42,41 @@ export async function createWorkout(input: { name: string; date: string }) {
       name: input.name,
       startedAt: new Date(`${input.date}T00:00:00Z`),
     })
+    .returning();
+  return workout;
+}
+
+/**
+ * A single workout of the signed in user, or `undefined` when it does not
+ * exist or belongs to someone else.
+ */
+export async function getWorkout(workoutId: string) {
+  const { userId } = await auth();
+  if (!userId) redirect("/sign-in");
+
+  return db.query.workouts.findFirst({
+    where: { id: workoutId, userId },
+  });
+}
+
+/**
+ * Updates the name and day (`yyyy-MM-dd`) of one of the signed in user's
+ * workouts. Returns `undefined` when no such workout exists for the user.
+ */
+export async function updateWorkout(
+  workoutId: string,
+  input: { name: string; date: string },
+) {
+  const { userId } = await auth();
+  if (!userId) redirect("/sign-in");
+
+  const [workout] = await db
+    .update(workouts)
+    .set({
+      name: input.name,
+      startedAt: new Date(`${input.date}T00:00:00Z`),
+    })
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
     .returning();
   return workout;
 }

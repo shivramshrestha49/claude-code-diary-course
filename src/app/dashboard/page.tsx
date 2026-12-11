@@ -4,11 +4,14 @@ import { auth } from "@clerk/nextjs/server";
 import { format, isValid, parseISO } from "date-fns";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { getWorkoutsByDate } from "@/data/workouts";
 import { DatePicker } from "./date-picker";
 
@@ -54,6 +57,16 @@ async function DashboardContent({
               <CardDescription>
                 Exercises: {workout.workoutExercises.length}
               </CardDescription>
+              <CardAction>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  nativeButton={false}
+                  render={<Link href={`/dashboard/workout/${workout.id}`} />}
+                >
+                  Edit
+                </Button>
+              </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               {workout.workoutExercises.map((workoutExercise) => (
